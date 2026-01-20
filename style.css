@@ -1,0 +1,281 @@
+/* 🌙 GENERAL RESET & THEME */
+body {
+  background-color: #1c1f21;
+  color: #e8e8e8;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* 🧠 HEADER */
+.header {
+  background-color: #25282a;
+  padding: 1rem;
+  /* border-bottom: 2px solid #00bfa5; */
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #00bfa5;
+  margin: 0;
+}
+
+.header .com {
+  color: #ccc;
+}
+
+/* 📜 INVOICE CONTAINER LAYOUT */
+.invoice-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* 🧾 MAIN BODY */
+.main-body {
+  flex: 1;
+  background-color: #222527;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #00000050;
+  padding: 1.5rem;
+}
+
+/* 💼 HEADER SECTION */
+.invoice-header {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.header-right {
+  flex: 1;
+}
+
+.header-left {
+  background: #2c2f31;
+  padding: 1rem;
+  border-radius: 8px;
+  width: 280px;
+}
+
+.header-left h1 {
+  text-align: center;
+  color: #00bfa5;
+  margin-top: 0;
+}
+
+.header-left input[type="number"] {
+  width: 100%;
+  font-size: 1.2rem;
+  background-color: #1e2022;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: #fff;
+  padding: 0.3rem 0.6rem;
+}
+
+/* 🧾 BILL & SHIP SECTIONS */
+.bill-ship {
+  display: flex;
+  justify-content: flex-start;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.bill_to, .ship_to {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.input-title {
+  font-weight: bold;
+  background: none;
+  border: none;
+  color: #00bfa5;
+  font-size: 1rem;
+}
+
+/* 🧮 TABLES & CALCULATIONS */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+th input,
+td input {
+  background-color: #2b2e31;
+  color: #f1f1f1;
+  border: 1px solid #444;
+  padding: 0.4rem;
+  border-radius: 6px;
+  width: 100%;
+}
+
+#add_line {
+  background-color: #00bfa5;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
+  margin-top: 0.8rem;
+}
+
+#add_line:hover {
+  background-color: #00a48f;
+}
+
+/* 🧾 LOWER SECTION */
+.invoice-lower {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 2rem;
+  gap: 1.5rem;
+}
+
+.invoice-extras {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.extras-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  background-color: #2b2e31;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 0.5rem;
+}
+
+.invoice-total {
+  flex: 1;
+  background-color: #2b2e31;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #444;
+}
+
+/* 💵 TOTALS */
+.input-entries input {
+  background: transparent;
+  border: rgb(167, 167, 167) 1px solid;
+  color: white;
+  width: 60px;
+}
+
+#subtotal, #total, #balance_due {
+  font-weight: bold;
+  color: #00bfa5;
+}
+
+/* 🎚️ SIDE PANEL */
+.side-panel {
+  width: 240px;
+  background-color: #2b2e31;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 0 8px #00000040;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.side-panel p {
+  font-weight: bold;
+  color: #00bfa5;
+  margin: 0;
+}
+
+.side-panel button {
+  background-color: #00bfa5;
+  border: none;
+  color: white;
+  padding: 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.side-panel button:hover {
+  background-color: #00a48f;
+}
+
+.side-panel select {
+  background-color: #1e2022;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 0.4rem;
+  border-radius: 6px;
+  width: 100%;
+}
+
+/* ⚙️ FOOTER */
+.footer-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 2rem auto 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #25282a;
+  border-top: 1px solid #333;
+  border-radius: 8px 8px 0 0;
+}
+
+.footer-info {
+  margin: 10px;
+  width: 200px;
+}
+
+.footer-info h4 {
+  color: #00bfa5;
+  margin-bottom: 0.5rem;
+}
+
+.footer-info a {
+  display: block;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  transition: color 0.2s;
+}
+
+.footer-info a:hover {
+  color: #00bfa5;
+}

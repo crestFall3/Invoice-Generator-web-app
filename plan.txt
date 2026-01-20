@@ -1,0 +1,3 @@
+The Plan
+Write the HTML with the JavaScript in mind
+then design

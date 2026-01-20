@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header">
+            <h1>Invoice-Generator<span class="com">.com</span></h1>
+        </div>
+    </header>
+
+    <!-- Main container section -->
+    <div class="invoice-container container">
+        <div class="main-body">
+            <form action="">
+                <div class="invoice-header">
+                    <div class="header-right">
+                        <input type="file" accept="image/*" name="" id="add_file">
+                        <input type="text" name="" placeholder="Who is this from?" id="whofrom">
+                        <div class="bill-ship">
+                            <div class="bill_to">
+                                <input class="input-title" type="text" value="Bill to">
+                                <p><input type="text" placeholder="Who is this to?"></p>
+                            </div>
+                            <div class="ship_to">
+                                <input class="input-title" type="text" value="Ship To">
+                                <p><input type="text" name="" placeholder="(optional)" id=""></p>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="header-left">
+                        <h1>INVOICE</h1>
+                        <p>#<input type="number" value="1"></p>
+                        <br>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td class="input-title"><input type="text" value="Date"></td>
+                                    <td><input type="date"></td>
+                                </tr>
+
+                                <tr>
+                                    <td class="input-title"><input type="text" value="Payment Terms"></td>
+                                    <td><input type="text"></td>
+                                </tr>
+
+                                <tr>
+                                    <td class="input-title"><input type="text" value="Due Date"></td>
+                                    <td><input type="date"></td>
+                                </tr>
+
+                                <tr>
+                                    <td class="input-title"><input type="text" value="PO Number"></td>
+                                    <td><input type="text"></td>
+                                </tr>
+
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </aside>
+                    <br>
+                </div>
+                <!-- Calculation done here -->
+                <div class="invoice-body">
+                    <div id="calculations">
+                        <table>
+                            <thead class="input-title">
+                                <tr>
+                                    <th><input type="text" name="" value="Item" id=""></th>
+                                    <th><input type="text" name="" value="Quantity" id=""></th>
+                                    <th><input type="text" name="" value="Rate" id=""></th>
+                                    <th><input type="text" name="" value="Amount" id=""></th>
+                                </tr>
+                            </thead>
+                            <tbody id="parent_table">
+                                <!-- <tr class="row">
+                                    <td class="col">
+                                        <input type="text" id="item-description"
+                                            placeholder="Description of item/service...">
+                                    </td>
+                                    <td class="col">
+                                        <input type="number" class="quantity" value="1">
+                                    </td>
+                                    <td class="col">
+                                        <input type="number" class="rate" value="0">
+                                    </td>
+                                    <td class="col">
+                                        <p class="amount">$</p>
+                                    </td>
+                                </tr> -->
+                            </tbody>
+                        </table>
+                        <button type="button" id="add_line">+Line Item</button>
+                    </div>
+                    <br>
+                    <div class="invoice-lower">
+                        <div class="invoice-extras">
+                            <div class="extras-group">
+                                <input class="input-title" type="text" value="Notes">
+                                <textarea name="Notes"
+                                    placeholder="Notes - any relevant information not already covered"></textarea>
+                            </div>
+
+                            <div class="extras-group">
+                                <input class="input-title" type="text" value="Terms">
+                                <textarea name="Terms"
+                                    placeholder="Terms and Conditions - late fees, payment methods, delivery schedule"></textarea>
+                            </div>
+
+                            <div class="invoice-total">
+                                <table>…</table>
+                            </div>
+                        </div>
+
+                        <div class="invoice-total">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="input-title">Subtotal</td>
+                                        <td id="subtotal">Here's the subtotal</td>
+                                    </tr>
+                                    <!-- Discount, Tax and Shipping are removable and can be put back in position as a button -->
+                                    <tr>
+                                        <td class="input-title">Discount</td>
+                                        <td class="input-entries" id="discount"><input type="number" name="">%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="input-title">Tax</td>
+                                        <td class="input-entries" id="tax"><input type="number" name="">%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="input-title">Shipping</td>
+                                        <td class="input-entries" id="shipping">$<input type="number" name=""></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="input-title">Total</td>
+                                        <td id="total"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="input-title">Amount Paid</td>
+                                        <td class="input-entries" id="amount_paid"><input type="number" name=""></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="input-title">Balance Due</td>
+                                        <td id="balance_due"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <aside class="side-panel">
+            <button type="button">Download</button>
+            <p>Theme</p>
+            <select name="" id="theme-options">
+                <option value="">Classic</option>
+                <option value="">Slate</option>
+            </select>
+            <p>Currency</p>
+            <select name="" id="currency-options">
+                <option value="USD">$ - United States Dollar (USD)</option>
+                <option value="EUR"> - Euro (EUR)</option>
+                <option value="GBP"> - British pound (GBP)</option>
+                <option value="AUD">$ - Australian dollar (AUD)</option>
+                <option value="CAD">$ - Canadian dollar (CAD)</option>
+                <option value="CHF">CHF - Swiss franc (CHF)</option>
+                <option value="CNY"> - Chinese yuan (CNY)</option>
+                <option value="JPY"> - Japanese yen (JPY)</option>
+                <option value="SGD">$ - Singapore dollar (SGD)</option>
+                <option value="NZD">$ - New Zealand dollar (NZD)</option>
+                <option value="ZAR">R - South African rand (ZAR)</option>
+                <option value="KRW"> - South Korean won (KRW)</option>
+                <option value="TRY"> - Turkish lira (TRY)</option>
+                <option value="RUB"> - Russian ruble (RUB)</option>
+                <option value="INR"> - Indian rupee (INR)</option>
+                <option value="BRL">R$ - Brazilian real (BRL)</option>
+                <option value="MXN">$ - Mexican peso (MXN)</option>
+                <option value="PHP"> - Philippine peso (PHP)</option>
+                <option value="IDR">Rp - Indonesian rupiah (IDR)</option>
+                <option value="DKK">kr - Danish krone (DKK)</option>
+                <option value="SEK">kr - Swedish krona (SEK)</option>
+                <option value="NOK">kr - Norwegian krone (NOK)</option>
+                <option value="PLN">z - Polish zloty (PLN)</option>
+                <option value="PLN">z - Polish zloty (PLN)</option>
+                <option value="NGN">₦- Nigerian naira (NGN)</option>
+            </select>
+    
+        </aside>
+    </div>
+    </div>
+    <!-- Footer section -->
+    <div class="footer-container">
+        <div class="footer-info">
+            <h4>Use Invoice Generator</h4>
+            <a href="#">Invoice Template</a>
+            <a href="#">Credit Note Template</a>
+            <a href="#">Quote Template</a>
+            <a href="#">Purchase Order Template</a>
+        </div>
+        <div class="footer-info">
+            <h4>Resources</h4>
+            <a href="http://" target="_blank" rel="noopener noreferrer">Invoice Guide</a>
+            <a href="http://" target="_blank" rel="noopener noreferrer">Help</a>
+            <a href="http://" target="_blank" rel="noopener noreferrer">Sign In</a>
+            <a href="http://" target="_blank" rel="noopener noreferrer">Sign Up</a>
+            <a href="http://" target="_blank" rel="noopener noreferrer">Release Notes</a>
+            <a href="http://" target="_blank" rel="noopener noreferrer">Developer API</a>
+        </div>
+        <div class="footer-info">
+            <p>&COPY; 2012-2025 Invoice-Generator.com </p>
+            <!-- Insert socials links with the image -->
+            <a href="http://" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+            <a href="http://" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+            <a href="http://" target="_blank" rel="noopener noreferrer">Cookie Settings</a>
+        </div>
+    </div>
+    <!-- <div style="clear: both;"></div> -->
+    <script src="script.js"></script>
+</body>
+
+</html>
