@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Invoice Generator</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 
 <body>
@@ -22,7 +23,13 @@
             <form action="">
                 <div class="invoice-header">
                     <div class="header-right">
-                        <input type="file" accept="image/*" name="" id="add_file">
+                        <div class="logo-container">
+                            <label for="add_file" id="logo-label">
+                                <img id="logo-preview" src="" alt="Company Logo" style="display:none;">
+                                <div class="upload-placeholder">+ Add Your Logo</div>
+                            </label>
+                            <input type="file" accept="image/*" name="" id="add_file" hidden>
+                        </div>
                         <input type="text" name="" placeholder="Who is this from?" id="whofrom">
                         <div class="bill-ship">
                             <div class="bill_to">
@@ -60,13 +67,10 @@
                                     <td class="input-title"><input type="text" value="PO Number"></td>
                                     <td><input type="text"></td>
                                 </tr>
-
-                                </tr>
                             </tbody>
                         </table>
 
                     </aside>
-                    <br>
                 </div>
                 <!-- Calculation done here -->
                 <div class="invoice-body">
@@ -160,7 +164,7 @@
             </form>
         </div>
         <aside class="side-panel">
-            <button type="button">Download</button>
+            <button type="button" id="download_btn">Download</button>
             <p>Theme</p>
             <select name="" id="theme-options">
                 <option value="">Classic</option>
